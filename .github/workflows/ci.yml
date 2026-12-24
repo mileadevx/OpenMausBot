@@ -60,7 +60,7 @@ jobs:
       && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
       && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
       && github.event.pull_request.user.login == github.repository_owner)
-      && 'boat-xlarge' || 'ubuntu-latest' }}
+      && 'boat-xlarge' || 'self-hosted' }}
     timeout-minutes: ${{ vars.BOAT_CI == 'on' && 45 || 15 }}
     permissions:
       contents: read
@@ -204,7 +204,7 @@ jobs:
     # boxed and the real-box *.linux tests run for the first time; on 24.04
     # the box does not start, so they run unboxed or skip, as they always
     # have here. Move to 26.04 once those suites pass with a real box.
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
+    runs-on: ${{ (matrix.os == 'windows-latest' || matrix.os == 'macos-latest') && matrix.os || 'self-hosted' }}
     # scripts/testing/duration-sequencer.ts splits each platform's files by
     # their recorded seconds on that platform, about 6 minutes a Linux shard
     # (four files at once); a Windows shard runs two files at once. The cap
